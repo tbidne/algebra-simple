@@ -14,12 +14,8 @@
       perSystem =
         { pkgs, ... }:
         let
-          ghc-version = "ghc9122";
-          compiler = pkgs.haskell.packages."${ghc-version}".override {
-            overrides = final: prev: {
-              Cabal-syntax_3_10_3_0 = hlib.doJailbreak prev.Cabal-syntax_3_10_3_0;
-            };
-          };
+          ghc-version = "ghc9125";
+          compiler = pkgs.haskell.packages."${ghc-version}";
           hlib = pkgs.haskell.lib;
           mkPkg =
             returnShellEnv:

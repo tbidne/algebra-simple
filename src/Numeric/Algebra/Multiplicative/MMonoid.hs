@@ -1,15 +1,24 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ViewPatterns #-}
 
+{- ORMOLU_DISABLE -}
+
 -- | Provides the 'MMonoid' typeclass.
 --
 -- @since 0.1
 module Numeric.Algebra.Multiplicative.MMonoid
   ( MMonoid (..),
+#if MIN_VERSION_GLASGOW_HASKELL(9, 14, 1, 0)
+    data One,
+    data NonOne,
+#else
     pattern One,
     pattern NonOne,
+#endif
   )
 where
+
+{- ORMOLU_ENABLE -}
 
 import Data.Coerce (coerce)
 import Data.Complex (Complex)

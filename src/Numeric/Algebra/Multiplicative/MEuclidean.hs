@@ -17,6 +17,8 @@ module Numeric.Algebra.Multiplicative.MEuclidean
   )
 where
 
+{- ORMOLU_DISABLE -}
+
 import Data.Coerce (coerce)
 import Data.Int (Int16, Int32, Int64, Int8)
 import Data.Kind (Constraint, Type)
@@ -24,13 +26,20 @@ import Data.Word (Word16, Word32, Word64, Word8)
 import GHC.Natural (Natural)
 import Numeric.Algebra.Additive.AMonoid
   ( AMonoid,
+#if MIN_VERSION_GLASGOW_HASKELL(9, 14, 1, 0)
+    data NonZero,
+    data Zero,
+#else
     pattern NonZero,
     pattern Zero,
+#endif
   )
 import Numeric.Algebra.Deriving (AsIntegral (MkAsIntegral))
 import Numeric.Algebra.Multiplicative.MGroup (MGroup)
 import Numeric.Algebra.Multiplicative.MSemigroup ((.*.))
 import Numeric.Algebra.Normed (Normed (norm))
+
+{- ORMOLU_ENABLE -}
 
 -- $setup
 -- >>> import Numeric.Algebra.Multiplicative.MMonoid (one)

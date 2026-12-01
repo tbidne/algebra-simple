@@ -7,19 +7,28 @@
 
 module Test.Algebra.Additive.AMonoid (props) where
 
+{- ORMOLU_DISABLE -}
+
 import Equality (Equality (MkEqExact, MkEqRatio))
 import Gens qualified
 import Hedgehog (Gen, PropertyName, (/==), (===))
 import Hedgehog qualified as H
 import Numeric.Algebra.Additive.AMonoid
   ( AMonoid (zero),
+#if MIN_VERSION_GLASGOW_HASKELL(9, 14, 1, 0)
+    data NonZero,
+    data Zero,
+#else
     pattern NonZero,
     pattern Zero,
+#endif
   )
 import Numeric.Algebra.Additive.ASemigroup (ASemigroup ((.+.)))
 import Test.Tasty (TestName, TestTree)
 import Test.Tasty qualified as T
 import Utils qualified
+
+{- ORMOLU_ENABLE -}
 
 props :: TestTree
 props =

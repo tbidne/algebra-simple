@@ -1,15 +1,24 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ViewPatterns #-}
 
+{- ORMOLU_DISABLE -}
+
 -- | Provides the 'AMonoid' typeclass.
 --
 -- @since 0.1
 module Numeric.Algebra.Additive.AMonoid
   ( AMonoid (..),
+#if MIN_VERSION_GLASGOW_HASKELL(9, 14, 1, 0)
+    data Zero,
+    data NonZero,
+#else
     pattern Zero,
     pattern NonZero,
+#endif
   )
 where
+
+{- ORMOLU_ENABLE -}
 
 import Data.Coerce (coerce)
 import Data.Complex (Complex)

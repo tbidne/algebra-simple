@@ -7,19 +7,28 @@
 
 module Test.Algebra.Multiplicative.MMonoid (props) where
 
+{- ORMOLU_DISABLE -}
+
 import Equality (Equality (MkEqExact, MkEqRatio))
 import Gens qualified
 import Hedgehog (Gen, PropertyName, (/==), (===))
 import Hedgehog qualified as H
 import Numeric.Algebra.Multiplicative.MMonoid
   ( MMonoid (one),
+#if MIN_VERSION_GLASGOW_HASKELL(9, 14, 1, 0)
+    data NonOne,
+    data One,
+#else
     pattern NonOne,
     pattern One,
+#endif
   )
 import Numeric.Algebra.Multiplicative.MSemigroup (MSemigroup ((.*.)))
 import Test.Tasty (TestName, TestTree)
 import Test.Tasty qualified as T
 import Utils qualified
+
+{- ORMOLU_ENABLE -}
 
 props :: TestTree
 props =
